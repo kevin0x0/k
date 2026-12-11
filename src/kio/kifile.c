@@ -133,7 +133,8 @@ static void kifile_stdreader(KiFile* kifile) {
   unsigned char* ucbuf = (unsigned char*)buf;
   while ((c = fgetc(f)) != EOF && c != '\n' && readsize < kifile->default_bufsize)
     ucbuf[readsize++] = (unsigned char)c;
-  ucbuf[readsize++] = (unsigned char)c;
+  if (c != EOF)  /* do not write EOF(-1) into the buffer */
+    ucbuf[readsize++] = (unsigned char)c;
   ki_setbuf((Ki*)kifile, buf, readsize, readpos);
 }
 
